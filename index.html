@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Webinar &amp; Sertifikat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=Montserrat:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;600;700&family=Roboto:wght@400;700&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-white text-[#4B5563] min-h-screen flex flex-col">
+
+  <!-- HERO PASTEL (Navbar + Spotlight Webinar Prioritas Otomatis) -->
+  <div class="hero-pastel-bg pb-20 sm:pb-24">
+    <!-- Soft blur background orbs -->
+    <div class="pastel-orb w-72 h-72 bg-[#FAD0BE] -top-16 -left-16"></div>
+    <div class="pastel-orb w-80 h-80 bg-[#BEB0F2] top-12 -right-24"></div>
+
+    <!-- Top Navbar -->
+    <header class="glass-nav sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5 min-w-0">
+          <div id="nav-logo-fallback" class="w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center text-[#5D52D4] flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          </div>
+          <img id="nav-logo-primary" alt="Logo Portal" class="hidden w-9 h-9 rounded-full object-cover bg-white shadow-sm flex-shrink-0" />
+          <img id="nav-logo-secondary" alt="Logo Pendamping" class="hidden h-8 w-auto object-contain flex-shrink-0" />
+          <span id="nav-portal-title" class="text-sm sm:text-base font-extrabold text-[#1E1B2E] truncate">Portal Webinar &amp; Sertifikat</span>
+        </a>
+
+        <nav class="flex items-center gap-3 sm:gap-6">
+          <a href="#beranda" class="hidden md:inline text-xs font-semibold text-[#1E1B2E] hover:text-[#6153CE]">Beranda</a>
+          <a href="#arsip-webinar" class="hidden md:inline text-xs font-semibold text-[#1E1B2E] hover:text-[#6153CE]">Arsip Webinar</a>
+          <a href="#cek-sertifikat" class="hidden md:inline text-xs font-semibold text-[#1E1B2E] hover:text-[#6153CE]">Cek Sertifikat</a>
+          <a href="admin.html" class="btn-pill-primary px-4 sm:px-5 py-2 text-xs whitespace-nowrap">Portal Admin</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Spotlight Content -->
+    <section id="beranda" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12">
+      <div id="hero-dynamic" class="min-h-[260px] flex items-center justify-center">
+        <div class="flex flex-col items-center gap-3 text-sm text-[#4F42B8]">
+          <span class="spinner-indigo"></span>
+          <span>Memuat informasi webinar terbaru...</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FLOATING SEARCH BAR (Di Perbatasan Pastel & Area Putih) -->
+  <section id="cek-sertifikat" class="max-w-4xl w-full mx-auto px-4 sm:px-6">
+    <div class="floating-search-shell p-4 sm:p-5">
+      <form id="cert-search-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <div class="relative flex-1">
+          <svg class="w-5 h-5 text-[#6153CE] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input
+            id="cert-search-input"
+            type="text"
+            autocomplete="off"
+            placeholder="Masukkan NIP lengkap (ASN) atau Email terdaftar (Non-ASN)..."
+            class="w-full pl-11 pr-4 py-3 rounded-full bg-[#F7F6FC] border border-[#E9E6F7] focus:border-[#6153CE] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#6153CE]/20 text-sm text-[#1E1B2E]"
+          />
+        </div>
+        <button type="submit" class="btn-pill-primary px-7 py-3 text-sm whitespace-nowrap inline-flex items-center justify-center gap-2">
+          <span>Cari Sertifikat</span>
+        </button>
+      </form>
+      <div id="cert-search-results"></div>
+    </div>
+  </section>
+
+  <!-- AREA PUTIH BERSIH: GRID ARSIP WEBINAR -->
+  <main id="arsip-webinar" class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-12 sm:py-16 flex-1">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#141414] tracking-tight">Daftar Webinar &amp; Arsip</h2>
+        <div class="flex flex-wrap items-center gap-2 mt-3.5">
+          <button type="button" data-filter-tab="all" class="filter-tab active">Semua</button>
+          <button type="button" data-filter-tab="live" class="filter-tab">Berlangsung</button>
+          <button type="button" data-filter-tab="done" class="filter-tab">Selesai</button>
+        </div>
+      </div>
+
+      <!-- Aksen Indikator/Slider ala Referensi Visual -->
+      <div class="flex items-center gap-4">
+        <div class="text-right">
+          <span class="block text-[11px] font-semibold uppercase tracking-wide text-[#6B7280]">Total Kegiatan</span>
+          <span class="text-sm font-extrabold text-[#1E1B2E]"><span id="webinar-count">0</span> Webinar</span>
+        </div>
+        <div class="slider-accent-track hidden sm:flex" aria-hidden="true">
+          <span class="slider-accent-knob-l"></span>
+          <span class="slider-accent-fill"></span>
+          <span class="slider-accent-knob-r"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="webinar-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="col-span-full py-12 flex justify-center"><span class="spinner-indigo"></span></div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-[#ECEAF5] bg-[#FAF9FE] py-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#6B7280]">
+      <p id="footer-text">© 2026 Portal Webinar &amp; Sertifikat. Hak Cipta Dilindungi.</p>
+      <a href="verify.html" class="font-semibold text-[#6153CE] hover:underline">Verifikasi QR Sertifikat</a>
+    </div>
+  </footer>
+
+  <!-- Library CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- Script Aplikasi Terpisah -->
+  <script src="js/config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/pdf-generator.js"></script>
+  <script src="js/survey.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verifikasi Sertifikat Webinar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=Montserrat:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;600;700&family=Roboto:wght@400;700&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="hero-pastel-bg min-h-screen flex flex-col">
+  <header class="glass-nav">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <img id="verify-brand-logo" alt="Logo" class="hidden w-9 h-9 rounded-full object-cover bg-white shadow-sm" />
+        <span id="verify-brand-title" class="text-sm sm:text-base font-extrabold text-[#1E1B2E]">Portal Webinar &amp; Sertifikat</span>
+      </a>
+      <a href="index.html" class="btn-pill-soft px-4 py-2 text-xs">← Kembali ke Portal</a>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="glass-card rounded-3xl p-6 sm:p-9 max-w-lg w-full">
+      <div id="verify-content" class="py-8 flex flex-col items-center gap-3 text-sm text-[#6B7280]">
+        <span class="spinner-indigo"></span>
+        <span>Memverifikasi keaslian sertifikat...</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="py-5 text-center text-xs text-[#4B5563]">
+    <p id="verify-footer">© 2026 Portal Webinar &amp; Sertifikat.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/verify.js"></script>
+</body>
+</html>
