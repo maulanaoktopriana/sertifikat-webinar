@@ -1,0 +1,25 @@
+name: Supabase Free Tier Keepalive
+
+on:
+  schedule:
+    # Jalan otomatis setiap 3 hari pada pukul 02:00 UTC (09:00 WIB)
+    - cron: '0 2 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST endpoint
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "Secrets SUPABASE_URL atau SUPABASE_ANON_KEY belum diatur."
+            exit 1
+          fi
+          curl -sfS "${SUPABASE_URL}/rest/v1/app_settings?select=id&limit=1" \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}"
+          echo "Supabase keepalive ping berhasil!"
