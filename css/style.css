@@ -126,6 +126,13 @@ body {
   border-bottom: 1px solid rgba(255, 255, 255, 0.65);
 }
 
+.nav-logo-emblem {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  display: block;
+}
+
 .glass-card {
   background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(14px);
@@ -134,11 +141,31 @@ body {
   box-shadow: var(--shadow-card);
 }
 
-/* Hero Glowing Circular Cover Ring */
+/* Logo BerAKHLAK di atas badge Webinar Pilihan */
+.hero-berakhlak-wrap {
+  line-height: 0;
+}
+
+.hero-berakhlak-logo {
+  height: 36px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .hero-berakhlak-logo {
+    height: 40px;
+    max-width: 200px;
+  }
+}
+
+/* Hero Glowing Cover Frame (Persegi Panjang 4:5 tanpa crop) */
 .hero-circle-stage {
   position: relative;
-  width: min(340px, 78vw);
-  aspect-ratio: 1 / 1;
+  width: min(370px, 88vw);
+  padding: 18px 24px;
   margin-inline: auto;
   display: flex;
   align-items: center;
@@ -147,24 +174,24 @@ body {
 
 .hero-circle-ring {
   position: relative;
-  width: 82%;
-  height: 82%;
-  border-radius: 9999px;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 1.5rem;
   padding: 6px;
-  background: linear-gradient(145deg, rgba(255,255,255,0.98), rgba(255,255,255,0.72));
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.78));
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.9),
-    0 0 38px 10px rgba(255, 255, 255, 0.78),
-    0 18px 42px -12px rgba(97, 83, 206, 0.25);
+    0 0 0 1px rgba(255, 255, 255, 0.92),
+    0 0 38px 8px rgba(255, 255, 255, 0.72),
+    0 20px 44px -12px rgba(97, 83, 206, 0.28);
   overflow: hidden;
 }
 
 .hero-circle-inner {
   width: 100%;
   height: 100%;
-  border-radius: 9999px;
+  border-radius: 1.15rem;
   overflow: hidden;
-  background: linear-gradient(135deg, #FDE8E0, #E6E0FC);
+  background: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -173,15 +200,16 @@ body {
 .hero-circle-inner img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top center;
+  object-fit: contain;
+  object-position: center;
+  display: block;
 }
 
 /* Floating 3D-like Icon Badges */
 .floating-badge {
   position: absolute;
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   border-radius: 9999px;
   display: flex;
   align-items: center;
@@ -195,8 +223,8 @@ body {
 }
 
 .floating-badge-sm {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
 }
 
 .badge-violet { background: linear-gradient(135deg, #8F85F8, #6153CE); }
@@ -209,12 +237,26 @@ body {
   border: 1px solid rgba(255, 255, 255, 1);
 }
 
-.badge-pos-1 { top: 6%; left: 6%; animation-delay: 0s; }
-.badge-pos-2 { top: 2%; right: 12%; animation-delay: 0.9s; }
-.badge-pos-3 { top: 44%; left: -2%; animation-delay: 1.4s; }
-.badge-pos-4 { top: 42%; right: -2%; animation-delay: 0.4s; }
-.badge-pos-5 { bottom: 6%; left: 10%; animation-delay: 1.9s; }
-.badge-pos-6 { bottom: 4%; right: 12%; animation-delay: 1.1s; }
+.badge-pos-1 { top: 2%; left: 0; animation-delay: 0s; }
+.badge-pos-2 { top: 1%; right: 2px; animation-delay: 0.9s; }
+.badge-pos-3 { top: 46%; left: -4px; animation-delay: 1.4s; }
+.badge-pos-4 { top: 40%; right: -4px; animation-delay: 0.4s; }
+.badge-pos-5 { bottom: 3%; left: 2px; animation-delay: 1.9s; }
+.badge-pos-6 { bottom: 2%; right: 4px; animation-delay: 1.1s; }
+
+@media (max-width: 480px) {
+  .hero-circle-stage {
+    padding: 16px 20px;
+  }
+  .floating-badge {
+    width: 38px;
+    height: 38px;
+  }
+  .floating-badge-sm {
+    width: 34px;
+    height: 34px;
+  }
+}
 
 @keyframes floatY {
   0%, 100% { transform: translateY(0px); }
@@ -273,7 +315,7 @@ body {
   box-shadow: var(--shadow-float);
 }
 
-/* Webinar Card */
+/* Webinar Card (Memanjang ke bawah, skala gambar 4:5 tanpa crop) */
 .webinar-card {
   background: #FFFFFF;
   border-radius: 1.25rem;
@@ -283,6 +325,7 @@ body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  height: 100%;
 }
 
 .webinar-card:hover {
@@ -292,23 +335,28 @@ body {
 }
 
 .webinar-cover-wrap {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 5;
   width: 100%;
-  background: linear-gradient(135deg, #FCE4D8, #E3DDFB);
+  background: #FFFFFF;
+  border-bottom: 1px solid #F0EDF8;
   overflow: hidden;
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .webinar-cover-wrap img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top center;
+  object-fit: contain;
+  object-position: center;
+  display: block;
   transition: transform 0.35s ease;
 }
 
 .webinar-card:hover .webinar-cover-wrap img {
-  transform: scale(1.04);
+  transform: scale(1.02);
 }
 
 /* Reference Slider/Progress Indicator Accent */
