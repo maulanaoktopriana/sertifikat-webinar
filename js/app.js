@@ -4,9 +4,13 @@
  */
 document.addEventListener("DOMContentLoaded", async () => {
   const {
-    client, isConfigured, escapeHtml, safeUrl, formatWIB, formatDateID,
+    client, isConfigured, escapeHtml, safeUrl, formatDateID,
     getAttendanceWindowStatus, renderStars, buildWaLink, showToast, humanizeError
   } = window.SupabaseApp;
+
+  const DEFAULT_PRIMARY_LOGO = "https://i.ibb.co.com/fdDSwKTR/LAMBANG-KABUPATEN-CIAMIS-svg.png";
+  const BERAKHLAK_LOGO_URL = "https://i.ibb.co/8gvZhhmY/Logo-Ber-AKHLAK.png";
+  const BERAKHLAK_LOGO_FALLBACK = "https://i.ibb.co.com/8gvZhhmY/Logo-Ber-AKHLAK.png";
 
   const state = {
     settings: null,
@@ -53,11 +57,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     const footerTitle = document.getElementById("footer-text");
     if (footerTitle) footerTitle.textContent = s.footer_text || `© 2026 ${title}`;
     const logo1 = document.getElementById("nav-logo-primary");
-    if (logo1 && safeUrl(s.logo_url)) {
-      logo1.src = safeUrl(s.logo_url);
+    const fallback = document.getElementById("nav-logo-fallback");
+    const primaryLogoSrc = safeUrl(s.logo_url) || DEFAULT_PRIMARY_LOGO;
+    if (logo1 && primaryLogoSrc) {
+      logo1.src = primaryLogoSrc;
       logo1.classList.remove("hidden");
-      const fallback = document.getElementById("nav-logo-fallback");
       if (fallback) fallback.classList.add("hidden");
+      logo1.addEventListener("error", () => {
+        if (!logo1.dataset.retried && logo1.src !== DEFAULT_PRIMARY_LOGO) {
+          logo1.dataset.retried = "1";
+          logo1.src = DEFAULT_PRIMARY_LOGO;
+        }
+      });
     }
     const logo2 = document.getElementById("nav-logo-secondary");
     if (logo2 && safeUrl(s.secondary_logo_url)) {
@@ -74,11 +85,23 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!w) {
       heroBox.innerHTML = `
         <div class="text-center py-12 max-w-2xl mx-auto">
+          <div class="hero-berakhlak-wrap mb-3 flex justify-center">
+            <img src="${escapeHtml(BERAKHLAK_LOGO_URL)}" alt="Logo BerAKHLAK" class="hero-berakhlak-logo" />
+          </div>
           <span class="status-pill bg-white/80 text-[#4F42B8] mb-3">${escapeHtml(state.settings?.portal_tagline || "Portal Webinar Resmi")}</span>
           <h1 class="text-3xl sm:text-5xl font-extrabold text-[#141414] leading-tight">${escapeHtml(state.settings?.portal_title || "Portal Webinar & Sertifikat")}</h1>
           <p class="text-sm sm:text-base text-[#374151] mt-4">Belum ada jadwal webinar yang dipublikasikan saat ini. Gunakan bilah pencarian di bawah jika Anda ingin mengunduh sertifikat dari kegiatan sebelumnya.</p>
         </div>
       `;
+      const emptyLogo = heroBox.querySelector(".hero-berakhlak-logo");
+      if (emptyLogo) {
+        emptyLogo.addEventListener("error", () => {
+          if (!emptyLogo.dataset.retried) {
+            emptyLogo.dataset.retried = "1";
+            emptyLogo.src = BERAKHLAK_LOGO_FALLBACK;
+          }
+        });
+      }
       return;
     }
 
@@ -114,7 +137,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     heroBox.innerHTML = `
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <!-- Kiri: Lingkaran Cover Bercahaya + Floating Badges -->
+        <!-- Kiri: Cover Hero Persegi Panjang 4:5 Bercahaya + Floating Badges -->
         <div class="lg:col-span-5 flex justify-center">
           <div class="hero-circle-stage">
             <div class="floating-badge floating-badge-sm badge-white badge-pos-1" title="Edukasi">
@@ -148,8 +171,15 @@ document.addEventListener("DOMContentLoaded", async () => {
           </div>
         </div>
 
-        <!-- Kanan: Judul Tebal, 3 Info Berikon, Deskripsi, Tombol Pill -->
+        <!-- Kanan: Logo BerAKHLAK, Judul Tebal, 3 Info Berikon, Deskripsi, Tombol Pill -->
         <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="hero-berakhlak-wrap mb-3 flex justify-center lg:justify-start">
+            <img
+              src="${escapeHtml(BERAKHLAK_LOGO_URL)}"
+              alt="Logo BerAKHLAK"
+              class="hero-berakhlak-logo"
+            />
+          </div>
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/75 border border-white text-xs font-bold text-[#4F42B8] mb-3 shadow-sm">
             <span class="w-2 h-2 rounded-full ${win.state === "open" ? "bg-emerald-500 animate-pulse" : "bg-[#6153CE]"}"></span>
             <span>${win.state === "open" ? "Webinar Berlangsung / Presensi Dibuka" : "Webinar Pilihan"}</span>
@@ -182,6 +212,16 @@ document.addEventListener("DOMContentLoaded", async () => {
         </div>
       </div>
     `;
+
+    const berakhlakImg = heroBox.querySelector(".hero-berakhlak-logo");
+    if (berakhlakImg) {
+      berakhlakImg.addEventListener("error", () => {
+        if (!berakhlakImg.dataset.retried) {
+          berakhlakImg.dataset.retried = "1";
+          berakhlakImg.src = BERAKHLAK_LOGO_FALLBACK;
+        }
+      });
+    }
 
     const attendBtn = heroBox.querySelector("#hero-btn-attend");
     if (attendBtn) attendBtn.addEventListener("click", () => openAttendanceModal(w));
@@ -217,11 +257,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         <article class="webinar-card">
           <div class="webinar-cover-wrap">
             ${coverSrc ? `<img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(w.title)}" loading="lazy" />` : `
-              <div class="w-full h-full flex items-center justify-center text-[#6153CE]/60">
+              <div class="w-full h-full flex items-center justify-center bg-[#F7F6FC] text-[#6153CE]/60">
                 <svg class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
               </div>
             `}
-            <span class="absolute top-3 left-3 status-pill ${win.state === "open" ? "status-open" : win.state === "upcoming" ? "status-upcoming" : "bg-white/90 text-[#4B5563]"} shadow-sm">${escapeHtml(win.label)}</span>
+            <span class="absolute top-3 left-3 z-10 status-pill ${win.state === "open" ? "status-open" : win.state === "upcoming" ? "status-upcoming" : "bg-white/95 text-[#4B5563] border border-[#E9E6F7]"} shadow-sm">${escapeHtml(win.label)}</span>
           </div>
           <div class="p-4 flex flex-col flex-1">
             <h3 class="text-[15px] font-bold text-[#141414] leading-snug line-clamp-2">${escapeHtml(w.title)}</h3>
@@ -321,11 +361,11 @@ document.addEventListener("DOMContentLoaded", async () => {
                     : `<span class="status-pill status-pending">Sertifikat sedang dalam proses verifikasi panitia</span>`}
                 </div>
                 <p class="text-xs font-semibold text-[#4F42B8]">${escapeHtml(row.webinar_title)}</p>
-                <div class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#6B7280]">
-                  <span><strong>Unit Kerja:</strong> ${escapeHtml(row.work_unit || "-")}</span>
-                  <span><strong>Timestamp:</strong> ${escapeHtml(formatWIB(row.submitted_at))} WIB</span>
-                  ${row.is_certificate_published && row.certificate_number ? `<span><strong>No.:</strong> ${escapeHtml(row.certificate_number)}</span>` : ""}
-                </div>
+                ${row.is_certificate_published && row.certificate_number ? `
+                  <div class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#6B7280]">
+                    <span><strong>No.:</strong> ${escapeHtml(row.certificate_number)}</span>
+                  </div>
+                ` : ""}
                 ${!row.is_certificate_published ? `
                   <div class="pt-1.5 text-[11px] text-[#9A4E33] flex flex-wrap items-center gap-2">
                     <span>${escapeHtml(helpText || "Silakan hubungi panitia untuk informasi jadwal rilis.")}</span>
